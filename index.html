@@ -275,7 +275,7 @@
 
 <a class="skip-nav" href="#content" onclick="event.preventDefault(); document.querySelector('.page-section.active').tabIndex=-1; document.querySelector('.page-section.active').focus()">Skip to content</a>
 <nav id="navbar" aria-label="Primary">
-  <a class="nav-logo" href="#home" aria-label="Soccer for Change home"><img src="images/logo.png" alt=""><span>Soccer for Change</span></a>
+  <a class="nav-logo" href="#home" aria-label="Soccer for Change home"><img src="images/logo.png" alt=""><span>Soccer<br>for Change</span></a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#register" data-section="register">Camps</a></li>
     <li><a href="#about" data-section="about">Our story</a></li>
@@ -289,32 +289,38 @@
 
 
 <main id="content">
-<div id="home" class="page-section active">
-  <section class="community-hero hero" aria-labelledby="home-title" data-enter>
-    <div class="panorama" data-moment="picture-develops"><picture><source media="(max-width: 640px)" srcset="images/camp-pitch-mobile.webp"><img src="images/camp-pitch.webp" alt="Bellevue campers practicing footwork with coaches at midfield" width="1800" height="720" fetchpriority="high"></picture></div>
-    <div class="community-intro wrap">
-      <h1 id="home-title">Free soccer for<br><em>Bellevue kids.</em></h1>
-      <div class="community-aside"><p>Local high school athletes lead the drills, set up the scrimmages, and help each player find their feet. At least 60 kids have joined us on the field.</p>
-        <a href="#register" class="home-btn btn">Explore camps <span aria-hidden="true">→</span></a>
+<section id="home" class="page-section active" aria-labelledby="home-title">
+  <div class="match-hero">
+    <div class="match-copy">
+      <div class="home-kicker">Youth soccer · Bellevue, WA</div>
+      <h1 id="home-title">Every kid<br><span>in the game.</span></h1>
+      <p>Free soccer camps for Bellevue kids, coached by local high school athletes who remember their first day on the field.</p>
+      <div class="home-actions">
+        <a href="#register" class="home-btn">Explore camps <span aria-hidden="true">→</span></a>
+        <a href="#team" class="home-link">Meet the coaches</a>
       </div>
     </div>
-  </section>
-
-  <section class="impact" aria-labelledby="impact-title">
-    <h2 id="impact-title">Camp impact</h2>
+    <figure class="match-photo">
+      <img src="images/camp-action.webp" alt="A coach dribbles between two campers during a small-sided game" fetchpriority="high" />
+      <figcaption class="caption"><i aria-hidden="true"></i> Mid-winter camp · Bellevue</figcaption>
+    </figure>
+  </div>
+  <div class="impact" aria-label="Program impact">
+    <h2>On our field</h2>
     <div><strong>60+</strong><small>Kids served</small></div>
     <div><strong>10</strong><small>Coaches</small></div>
     <div><strong>$0</strong><small>Cost to play</small></div>
-  </section>
-  <section class="field-notes" aria-labelledby="albums-title">
-    <div class="field-head"><h2 id="albums-title">Camp photo albums</h2><a href="#register" class="home-link">All camps →</a></div>
+  </div>
+  <div class="field-notes">
+    <div class="field-head"><h2>From the field</h2><a href="#register" class="home-link">All camps →</a></div>
     <div class="album-row">
       <button class="album" onclick="openGallery('midwinter2026')"><img src="images/camp-huddle.webp" alt="Campers gathering for a team cheer" loading="lazy"><span class="album-title">Mid-winter 2026 <span aria-hidden="true">↗</span></span></button>
       <button class="album" onclick="openGallery('fall2025')"><img src="images/camp-drills.webp" alt="Players gathered at midfield during fall camp" loading="lazy"><span class="album-title">Fall 2025 <span aria-hidden="true">↗</span></span></button>
       <button class="album" onclick="openGallery('summer2025')"><img src="images/camp-summer.webp" alt="Players on the soccer field at summer camp" loading="lazy"><span class="album-title">Summer 2025 <span aria-hidden="true">↗</span></span></button>
     </div>
-  </section>
-</div>
+  </div>
+</section>
+
 
 <section id="about" class="page-section">
   <div class="section-inner wrap">
