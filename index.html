@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="place">
 <head>
+<meta name="page-type" content="place"><meta name="page-kind" content="place"><meta name="site-kind" content="other">
+<meta name="theme-color" content="#152f24">
+<meta property="og:title" content="Soccer for Change | Free youth soccer in Bellevue">
+<meta property="og:description" content="Discover Bellevue’s free youth soccer camps and meet the high school athletes who coach them.">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/logo.png">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Soccer for Change</title>
+<title>Soccer for Change | Free Youth Soccer Camps in Bellevue</title>
+<meta name="description" content="Explore free Bellevue youth soccer camps, meet the student-athlete coaches, and see photos from the field." />
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fraunces:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,37 +58,12 @@
     nav.open .nav-links { display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: var(--warm-white); padding: 1rem; border-bottom: 1px solid rgba(33,114,75,0.15); gap: 0.25rem; }
   }
 
-  /* ── HOME HERO ── */
-  #home {
-    min-height: 100vh;
-    padding-top: 68px;
-    background: var(--green-dark);
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-grid { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem 4rem; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; width: 100%; }
-  @media(max-width:760px) { .hero-grid { grid-template-columns: 1fr; } .hero-visual { display: none; } }
-  .hero-title { font-family: 'Fraunces', serif; font-size: clamp(2.4rem,5vw,3.8rem); font-weight: 900; color: white; line-height: 1.1; margin-bottom: 1.25rem; }
-  .hero-title em { font-style: italic; color: #a8e6c3; }
-  .hero-desc { color: rgba(255,255,255,0.85); font-size: 1.05rem; font-weight: 600; margin-bottom: 2rem; max-width: 480px; }
-  .hero-announce { display: inline-flex; align-items: center; gap: 8px; margin-top: 1.5rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 0.65rem 1rem; font-size: 0.88rem; font-weight: 700; color: rgba(255,255,255,0.92); cursor: pointer; transition: background 0.15s; }
-  .hero-announce:hover { background: rgba(255,255,255,0.18); }
-  .hero-announce-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; flex-shrink: 0; }
   .btn { display: inline-flex; align-items: center; padding: 0.75rem 1.75rem; border-radius: 100px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; cursor: pointer; border: none; }
   .btn:hover { transform: translateY(-2px); }
   .btn-primary { background: var(--orange); color: white; box-shadow: 0 4px 18px rgba(0,0,0,0.2); }
   .btn-primary:hover { background: var(--orange-dark); }
   .btn-secondary { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.4); }
   .btn-secondary:hover { background: rgba(255,255,255,0.25); }
-  .hero-card { background: var(--green-mid); border-radius: 20px; overflow: hidden; }
-  .hero-card-photo { width: 100%; height: 260px; object-fit: cover; object-position: center; display: block; }
-  .hero-card-stats { padding: 1.25rem; }
-  .stat-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
-  .stat-box { background: var(--green-dark); border-radius: 10px; padding: 0.85rem; text-align: center; }
-  .stat-num { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 900; color: white; display: block; }
-  .stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.72); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-
   /* ── GENERAL SECTIONS ── */
   .page-section:not(#home) { padding-top: calc(68px + 3.5rem); padding-bottom: 4rem; padding-left: 2rem; padding-right: 2rem; min-height: 100vh; }
   .section-inner { max-width: 1100px; margin: 0 auto; }
@@ -107,7 +89,7 @@
   /* TEAM */
   #team { background: var(--warm-white); }
   .team-section-label { font-size: 0.95rem; font-weight: 900; color: var(--text-dark); margin-bottom: 1.25rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--green-pale); }
-  .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 1.25rem; margin-bottom: 3rem; }
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px),1fr)); gap: 1.25rem; margin-bottom: 3rem; }
   .team-card { background: white; border-radius: 20px; overflow: hidden; border: 1px solid rgba(33,114,75,0.1); transition: border-color 0.2s; display: flex; flex-direction: column; }
   .team-card:hover { border-color: rgba(33,114,75,0.3); }
   .team-photo { width: 100%; height: 300px; overflow: hidden; background: var(--green-pale); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -145,7 +127,7 @@
   .btn-camp.active { background: var(--green-mid); color: white; }
   .btn-camp.active:hover { background: var(--green-dark); transform: translateY(-2px); }
   .btn-camp.disabled { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
-  .past-camps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+  .past-camps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1.25rem; }
   .past-camp-card { background: white; border-radius: 16px; overflow: hidden; border: 1px solid rgba(33,114,75,0.08); transition: border-color 0.2s; cursor: pointer; }
   .past-camp-card:hover { border-color: rgba(33,114,75,0.3); }
   .past-camp-photo { width: 100%; height: 185px; overflow: hidden; background: #e8f4ec; display: flex; align-items: center; justify-content: center; position: relative; }
@@ -254,7 +236,7 @@
 
   /* ── PHOTO GALLERY MODAL ── */
   .gallery-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 500; display: none; align-items: center; justify-content: center; padding: 1rem; }
-  .gallery-overlay.open { display: flex !important; }
+  .gallery-overlay[open] { display: flex !important; }
   .gallery-modal { background: white; border-radius: 24px; width: 100%; max-width: 900px; max-height: 90vh; overflow-y: auto; animation: slideUp 0.3s ease; }
   @keyframes slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
   .gallery-header { padding: 1.75rem 2rem 1.25rem; border-bottom: 1px solid rgba(33,114,75,0.1); display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; position: sticky; top: 0; background: white; border-radius: 24px 24px 0 0; z-index: 1; }
@@ -277,7 +259,7 @@
 
   /* ── LIGHTBOX ── */
   .lightbox-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.96); z-index: 600; display: none; align-items: center; justify-content: center; padding: 1rem; }
-  .lightbox-overlay.open { display: flex !important; }
+  .lightbox-overlay[open] { display: flex !important; }
   .lightbox-overlay img { max-width: 100%; max-height: 90vh; border-radius: 10px; object-fit: contain; }
   .lightbox-close { position: absolute; top: 1rem; right: 1rem; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,0.15); color: white; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
   .lightbox-close:hover { background: rgba(255,255,255,0.28); }
@@ -286,60 +268,56 @@
   .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--green-dark); color: white; padding: 0.85rem 1.75rem; border-radius: 100px; font-weight: 700; font-size: 0.9rem; z-index: 700; opacity: 0; transition: all 0.3s ease; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
+<link rel="stylesheet" href="./home.css">
+<script type="module" src="./home-motion.js"></script>
 </head>
 <body>
 
-<nav id="navbar">
-  <a class="nav-logo" onclick="showSection('home')">
-    <img src="images/logo.png" alt="Soccer for Change Logo" style="height: 36px; width: auto; display: block;" />
-    Soccer for Change
-  </a>
+<a class="skip-nav" href="#content" onclick="event.preventDefault(); document.querySelector('.page-section.active').tabIndex=-1; document.querySelector('.page-section.active').focus()">Skip to content</a>
+<nav id="navbar" aria-label="Primary">
+  <a class="nav-logo" href="#home" aria-label="Soccer for Change home"><img src="images/logo.png" alt=""><span>Soccer for Change</span></a>
   <ul class="nav-links" id="navLinks">
-    <li><a onclick="showSection('home')" data-section="home">Home</a></li>
-    <li><a onclick="showSection('about')" data-section="about">About</a></li>
-    <li><a onclick="showSection('team')" data-section="team">Our Team</a></li>
-    <li><a onclick="showSection('register')" data-section="register">Register</a></li>
-    <li><a onclick="showSection('donations')" data-section="donations">Donations</a></li>
-    <li><a onclick="showSection('sponsors')" data-section="sponsors">Sponsors</a></li>
-    <li><a onclick="showSection('contact')" data-section="contact">Contact</a></li>
-    <li><a onclick="showSection('register')" class="nav-cta">Register Now</a></li>
+    <li><a href="#register" data-section="register">Camps</a></li>
+    <li><a href="#about" data-section="about">Our story</a></li>
+    <li><a href="#team" data-section="team">Coaches</a></li>
+    <li><a href="#sponsors" data-section="sponsors">Sponsors</a></li>
+    <li><a href="#contact" data-section="contact">Contact</a></li>
+    <li><a href="#donations" data-section="donations" class="nav-give">Donate <span aria-hidden="true">↗</span></a></li>
   </ul>
-  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-    <span></span><span></span><span></span>
-  </button>
+  <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 
-<section id="home" class="page-section active">
-  <div class="hero-grid">
-    <div>
-      <h1 class="hero-title">Empowering youth<br>through <em>soccer</em></h1>
-      <p class="hero-desc">A nonprofit organization providing free soccer camps that foster teamwork, mentorship, and personal growth for kids across the Bellevue area.</p>
-      <div class="hero-btns">
-        <button onclick="showSection('register')" class="btn btn-primary">Register Now</button>
-        <button onclick="showSection('about')" class="btn btn-secondary">Learn More</button>
-      </div>
-      <div class="hero-announce" onclick="showSection('register')">
-        <span class="hero-announce-dot"></span>
-        Fall 2026 camp is live — Saturdays Oct 10 – Nov 14 at Stevenson Elementary
+
+<main id="content">
+<div id="home" class="page-section active">
+  <section class="community-hero hero" aria-labelledby="home-title" data-enter>
+    <div class="panorama" data-moment="picture-develops"><picture><source media="(max-width: 640px)" srcset="images/camp-pitch-mobile.webp"><img src="images/camp-pitch.webp" alt="Bellevue campers practicing footwork with coaches at midfield" width="1800" height="720" fetchpriority="high"></picture></div>
+    <div class="community-intro wrap">
+      <h1 id="home-title">Free soccer for<br><em>Bellevue kids.</em></h1>
+      <div class="community-aside"><p>Local high school athletes lead the drills, set up the scrimmages, and help each player find their feet. At least 60 kids have joined us on the field.</p>
+        <a href="#register" class="home-btn btn">Explore camps <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="hero-card">
-        <img src="images/summer2025.jpg" alt="Kids at Soccer for Change camp" class="hero-card-photo" />
-        <div class="hero-card-stats">
-          <div class="stat-row">
-            <div class="stat-box"><span class="stat-num">60+</span><span class="stat-label">Kids Served</span></div>
-            <div class="stat-box"><span class="stat-num">$0</span><span class="stat-label">Cost to Join</span></div>
-            <div class="stat-box"><span class="stat-num">10</span><span class="stat-label">Coaches</span></div>
-          </div>
-        </div>
-      </div>
+  </section>
+
+  <section class="impact" aria-labelledby="impact-title">
+    <h2 id="impact-title">Camp impact</h2>
+    <div><strong>60+</strong><small>Kids served</small></div>
+    <div><strong>10</strong><small>Coaches</small></div>
+    <div><strong>$0</strong><small>Cost to play</small></div>
+  </section>
+  <section class="field-notes" aria-labelledby="albums-title">
+    <div class="field-head"><h2 id="albums-title">Camp photo albums</h2><a href="#register" class="home-link">All camps →</a></div>
+    <div class="album-row">
+      <button class="album" onclick="openGallery('midwinter2026')"><img src="images/camp-huddle.webp" alt="Campers gathering for a team cheer" loading="lazy"><span class="album-title">Mid-winter 2026 <span aria-hidden="true">↗</span></span></button>
+      <button class="album" onclick="openGallery('fall2025')"><img src="images/camp-drills.webp" alt="Players gathered at midfield during fall camp" loading="lazy"><span class="album-title">Fall 2025 <span aria-hidden="true">↗</span></span></button>
+      <button class="album" onclick="openGallery('summer2025')"><img src="images/camp-summer.webp" alt="Players on the soccer field at summer camp" loading="lazy"><span class="album-title">Summer 2025 <span aria-hidden="true">↗</span></span></button>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 
 <section id="about" class="page-section">
-  <div class="section-inner">
+  <div class="section-inner wrap">
     <div class="about-grid">
       <div>
         <h2 class="section-title">About Soccer for Change</h2>
@@ -353,7 +331,7 @@
         </div>
         <div class="mission-banner">
           <p>Our mission is to:</p>
-          <h2>Empower and mentor youth through soccer</h2>
+          <h2>Help young players grow through soccer</h2>
         </div>
       </div>
       <div>
@@ -393,14 +371,14 @@
 </section>
 
 <section id="team" class="page-section">
-  <div class="section-inner">
+  <div class="section-inner wrap">
     <h2 class="section-title">Meet the Team</h2>
     <p class="section-desc">Our coaches are passionate high school athletes dedicated to giving back to the Bellevue community.</p>
 
     <p class="team-section-label">Our Team</p>
     <div class="team-grid">
       <div class="team-card">
-        <div class="team-photo"><img src="images/liam.jpg" alt="Liam Ko" /></div>
+        <div class="team-photo"><img loading="lazy" src="images/liam.jpg" alt="Liam Ko" /></div>
         <div class="team-card-body">
           <h3>Liam Ko</h3>
           <div class="team-role">Co-owner, Director of Operations &amp; Fundraising</div>
@@ -408,7 +386,7 @@
         </div>
       </div>
       <div class="team-card">
-        <div class="team-photo"><img src="images/drew.jpg" alt="Drew Peach" /></div>
+        <div class="team-photo"><img loading="lazy" src="images/drew.jpg" alt="Drew Peach" /></div>
         <div class="team-card-body">
           <h3>Drew Peach</h3>
           <div class="team-role">Co-owner, Outreach Lead &amp; Head Coach</div>
@@ -416,7 +394,7 @@
         </div>
       </div>
       <div class="team-card">
-        <div class="team-photo"><img src="images/annatje.jpg" alt="Annatje Van Der Bogert" /></div>
+        <div class="team-photo"><img loading="lazy" src="images/annatje.jpg" alt="Annatje Van Der Bogert" /></div>
         <div class="team-card-body">
           <h3>Annatje Van Der Bogert</h3>
           <div class="team-role">Media Lead</div>
@@ -424,7 +402,7 @@
         </div>
       </div>
       <div class="team-card">
-        <div class="team-photo"><img src="images/atharva.jpg" alt="Atharva Patil" /></div>
+        <div class="team-photo"><img loading="lazy" src="images/atharva.jpg" alt="Atharva Patil" /></div>
         <div class="team-card-body">
           <h3>Atharva Patil</h3>
           <div class="team-role">Co-owner, Director of Operations, Software and Outreach &amp; Head Coach</div>
@@ -436,7 +414,7 @@
     <p class="team-section-label">Co-Founders</p>
     <div class="team-grid">
       <div class="team-card">
-        <div class="team-photo"><img src="images/vedanth.jpg" alt="Vedanth Rao" /></div>
+        <div class="team-photo"><img loading="lazy" src="images/vedanth.jpg" alt="Vedanth Rao" /></div>
         <div class="team-card-body">
           <h3>Vedanth Rao</h3>
           <div class="team-role">Co-Founder</div>
@@ -444,7 +422,7 @@
         </div>
       </div>
       <div class="team-card">
-        <div class="team-photo"><img src="images/adel.jpg" alt="Adel Dekhani" /></div>
+        <div class="team-photo"><img loading="lazy" src="images/adel.jpg" alt="Adel Dekhani" /></div>
         <div class="team-card-body">
           <h3>Adel Dekhani</h3>
           <div class="team-role">Co-Founder</div>
@@ -461,44 +439,31 @@
 </section>
 
 <section id="register" class="page-section">
-  <div class="section-inner">
+  <div class="section-inner wrap">
     <h2 class="section-title">Camp Registration</h2>
     <p class="section-desc">All camps are completely free for all participants.</p>
 
     <div class="camps-divider">
-      <h3>Upcoming Camps</h3>
+      <h3>Next camp</h3>
       <div class="divider-line"></div>
-      <span class="divider-badge">Open for registration</span>
+      <span class="divider-badge">Dates to be announced</span>
     </div>
-
-    <div class="camp-card">
-      <div class="camp-img" style="background: var(--green-mid);">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
-      </div>
-      <div class="camp-body">
-        <h3>Fall 2026 Camp</h3>
-        <p>We're excited to be back! Join us for our fall camp — weekly Saturday sessions open to all skill levels. Whether your child wants to sharpen their game or just have fun and make friends on the field, there's a place for them here. A waiver will be sent out after you register, to be signed before the first day.</p>
-        <div class="camp-meta">
-          <div class="camp-meta-row">📅 Dates: <span>Oct 10 – Nov 14, 2026 · Every Saturday (10th, 17th, 24th, 31st, Nov 7th, 14th)</span></div>
-          <div class="camp-meta-row">⏰ Time: <span>9:00 – 11:00 AM</span></div>
-          <div class="camp-meta-row">📍 Location: <span>Stevenson Elementary School, Bellevue</span></div>
-          <div class="camp-meta-row">💰 Cost: <span>Free for all participants</span></div>
-          <div class="camp-meta-row">👦 Ages: <span>7–12</span></div>
-        </div>
-        <a href="https://forms.gle/pk8982rqM5EmEnJG9" target="_blank" rel="noopener noreferrer" class="btn-camp active">Register Now →</a>
-      </div>
-    </div>
+    <p class="next-camp">New dates will appear here. <a href="#contact">Contact us about upcoming camps →</a></p>
 
     <div class="camps-divider past">
       <h3>Past Camps</h3>
       <div class="divider-line"></div>
-      <span class="divider-badge">Click a card to view photos</span>
+      <span class="divider-badge">Camp archive</span>
     </div>
 
+    <details class="season-record">
+      <summary>Fall 2026 Camp <span>October 10 – November 14, 2026</span></summary>
+      <p>Free Saturday sessions for ages 7–12 at Stevenson Elementary School in Bellevue, from 9 to 11 a.m.</p>
+    </details>
     <div class="past-camps-grid">
-      <div class="past-camp-card" onclick="openGallery('midwinter2026')">
+      <button type="button" class="past-camp-card" onclick="openGallery('midwinter2026')">
         <div class="past-camp-photo">
-          <img src="images/midwinter2026.jpg" alt="Mid-Winter Break Camp 2026" />
+          <img loading="lazy" src="images/gallery/midwinter2026.webp" alt="Mid-Winter Break Camp 2026" />
         </div>
         <div class="past-camp-body">
           <span class="past-badge">Ended</span>
@@ -506,11 +471,11 @@
           <div class="past-camp-date">February 16–20, 2026 · 9–11 AM</div>
           <div class="view-photos-hint">Click to view photos</div>
         </div>
-      </div>
+      </button>
 
-      <div class="past-camp-card" onclick="openGallery('fall2025')">
+      <button type="button" class="past-camp-card" onclick="openGallery('fall2025')">
         <div class="past-camp-photo">
-          <img src="images/fall2025.jpg" alt="Fall 2025 Camp" />
+          <img loading="lazy" src="images/gallery/fall2025.webp" alt="Fall 2025 Camp" />
         </div>
         <div class="past-camp-body">
           <span class="past-badge">Ended</span>
@@ -518,11 +483,11 @@
           <div class="past-camp-date">October 4–25, 2025 · Saturdays 3–5 PM</div>
           <div class="view-photos-hint">Click to view photos</div>
         </div>
-      </div>
+      </button>
 
-      <div class="past-camp-card" onclick="openGallery('summer2025')">
+      <button type="button" class="past-camp-card" onclick="openGallery('summer2025')">
         <div class="past-camp-photo">
-          <img src="images/summer2025.jpg" alt="Summer 2025 Camp" />
+          <img loading="lazy" src="images/gallery/summer2025.webp" alt="Summer 2025 Camp" />
         </div>
         <div class="past-camp-body">
           <span class="past-badge">Ended</span>
@@ -530,16 +495,16 @@
           <div class="past-camp-date">August 2025</div>
           <div class="view-photos-hint">Click to view photos</div>
         </div>
-      </div>
+      </button>
     </div>
   </div>
 </section>
 
 <section id="donations" class="page-section">
-  <div class="section-inner">
+  <div class="section-inner wrap">
     <div class="donate-inner">
       <div>
-        <h2 class="donate-title">Thank you to all our donors!</h2>
+        <h2 class="donate-title">Thank you to our donors</h2>
         <p class="donate-desc">Your generous support helps us continue these camps and give back to the community. We also accept employer donation matching.</p>
         <ul class="impact-list">
           <li><span class="impact-dot"></span> $25 provides a soccer ball for one camper</li>
@@ -552,17 +517,7 @@
         <div class="donate-card">
           <h3>Make a donation</h3>
           <p>Every dollar stays local and goes directly to the kids.</p>
-          <div class="amount-grid">
-            <button class="amount-btn active" onclick="selectAmount(this,25)">$25</button>
-            <button class="amount-btn" onclick="selectAmount(this,50)">$50</button>
-            <button class="amount-btn" onclick="selectAmount(this,100)">$100</button>
-            <button class="amount-btn" onclick="selectAmount(this,250)">$250</button>
-          </div>
-          <div class="custom-input-wrap">
-            <span class="dollar-sign">$</span>
-            <input type="number" id="customAmount" placeholder="Custom amount" min="1" oninput="clearSelection()"/>
-          </div>
-          <button class="btn-donate" onclick="handleDonate()">Donate via GiveButter</button>
+          <a href="https://givebutter.com/soccerforchange" target="_blank" rel="noopener noreferrer" class="btn-donate">Choose an amount on Givebutter ↗</a>
           <div class="donate-alt">
             <p>Prefer to mail a check?</p>
             <address>Soccer for Change · 10510 NE 24th St, Bellevue, WA 98004</address>
@@ -584,7 +539,7 @@
 </section>
 
 <section id="sponsors" class="page-section">
-  <div class="section-inner">
+  <div class="section-inner wrap">
     <h2 class="section-title">Our Sponsors</h2>
     <p class="section-desc">We're grateful to the local businesses that partner with us to keep every camp free for Bellevue families.</p>
 
@@ -611,7 +566,7 @@
 </section>
 
 <section id="contact" class="page-section">
-  <div class="section-inner">
+  <div class="section-inner wrap">
     <div class="contact-grid">
       <div class="contact-info">
         <h3>We'd love to hear from you</h3>
@@ -635,14 +590,14 @@
           Bellevue, Washington
         </div>
       </div>
-      <div class="contact-form">
+      <form class="contact-form" id="contactForm">
         <div class="form-row">
-          <div class="form-group"><label>First Name</label><input type="text" placeholder="Jane" id="firstName"/></div>
-          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith" id="lastName"/></div>
+          <div class="form-group"><label for="firstName">First Name</label><input type="text" placeholder="Jane" id="firstName" autocomplete="given-name" required/></div>
+          <div class="form-group"><label for="lastName">Last Name</label><input type="text" placeholder="Smith" id="lastName" autocomplete="family-name"/></div>
         </div>
-        <div class="form-group"><label>Email</label><input type="email" placeholder="jane@email.com" id="email"/></div>
+        <div class="form-group"><label for="email">Email</label><input type="email" placeholder="jane@email.com" id="email" autocomplete="email" required/></div>
         <div class="form-group">
-          <label>I'm interested in...</label>
+          <label for="interest">I'm interested in...</label>
           <select id="interest">
             <option value="">Select a topic</option>
             <option>Registering my child for a camp</option>
@@ -652,13 +607,14 @@
             <option>General inquiry</option>
           </select>
         </div>
-        <div class="form-group"><label>Message</label><textarea rows="4" placeholder="Tell us a bit about yourself or your question..." id="message"></textarea></div>
-        <button class="btn-submit" onclick="handleContact()">Send Message →</button>
-      </div>
+        <div class="form-group"><label for="message">Message</label><textarea rows="4" placeholder="Tell us a bit about yourself or your question..." id="message"></textarea></div>
+        <button class="btn-submit" type="submit">Send message →</button>
+      </form>
     </div>
   </div>
 </section>
 
+</main>
 <footer>
   <div class="sponsor-strip">
     <span class="sponsor-strip-label">Proudly Supported By</span>
@@ -671,7 +627,7 @@
   <div class="footer-inner">
     <div>
       <div class="footer-brand">Soccer for Change</div>
-      <div class="footer-tagline">Empowering Bellevue youth through soccer</div>
+      <div class="footer-tagline">Free youth soccer camps in Bellevue</div>
     </div>
     <div class="footer-col">
       <h4>Contact</h4>
@@ -681,199 +637,133 @@
     </div>
     <div class="footer-col">
       <h4>Navigate</h4>
-      <a onclick="showSection('about')">About</a>
-      <a onclick="showSection('team')">Our Team</a>
-      <a onclick="showSection('register')">Register</a>
-      <a onclick="showSection('donations')">Donations</a>
-      <a onclick="showSection('sponsors')">Sponsors</a>
-      <a onclick="showSection('contact')">Contact</a>
+      <a href="#about">About</a>
+      <a href="#team">Our Team</a>
+      <a href="#register">Register</a>
+      <a href="#donations">Donations</a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="#contact">Contact</a>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2025 Soccer for Change · 501(c)(3) Nonprofit · EIN: 99-0417811 · All rights reserved</span>
-    <a href="mailto:contact@soccerforchange.org" style="color:rgba(255,255,255,0.3);text-decoration:none;">Privacy: contact@soccerforchange.org</a>
+    <span>© 2026 Soccer for Change · 501(c)(3) Nonprofit · EIN: 99-0417811 · All rights reserved</span>
+    <a href="mailto:contact@soccerforchange.org" class="privacy-link">Privacy: contact@soccerforchange.org</a>
   </div>
 </footer>
 
-<div class="gallery-overlay" id="galleryOverlay" onclick="handleOverlayClick(event)">
+<template id="album-midwinter2026" data-title="Mid-Winter Break Camp 2026" data-date="February 16–20, 2026 · Enatai Elementary">
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/midwinter2026.webp" alt="Mid-Winter Break Camp 2026, photo 1"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/mw1.webp" alt="Mid-Winter Break Camp 2026, photo 2"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/mw2.webp" alt="Mid-Winter Break Camp 2026, photo 3"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/mw3.webp" alt="Mid-Winter Break Camp 2026, photo 4"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/mw4.webp" alt="Mid-Winter Break Camp 2026, photo 5"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/mw5.webp" alt="Mid-Winter Break Camp 2026, photo 6"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/mw6.webp" alt="Mid-Winter Break Camp 2026, photo 7"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/mw7.webp" alt="Mid-Winter Break Camp 2026, photo 8"></button>
+</template>
+<template id="album-fall2025" data-title="Fall 2025 Training Camp" data-date="October 4–25, 2025 · Enatai Elementary">
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/fall2025.webp" alt="Fall 2025 Training Camp, photo 1"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/f1.webp" alt="Fall 2025 Training Camp, photo 2"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/f2.webp" alt="Fall 2025 Training Camp, photo 3"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/f3.webp" alt="Fall 2025 Training Camp, photo 4"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/f4.webp" alt="Fall 2025 Training Camp, photo 5"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/f5.webp" alt="Fall 2025 Training Camp, photo 6"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/f6.webp" alt="Fall 2025 Training Camp, photo 7"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/f7.webp" alt="Fall 2025 Training Camp, photo 8"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/f8.webp" alt="Fall 2025 Training Camp, photo 9"></button>
+</template>
+<template id="album-summer2025" data-title="Summer 2025 Camp" data-date="August 2025">
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/summer2025.webp" alt="Summer 2025 Camp, photo 1"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/s1.webp" alt="Summer 2025 Camp, photo 2"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/s2.webp" alt="Summer 2025 Camp, photo 3"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/s3.webp" alt="Summer 2025 Camp, photo 4"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/s4.webp" alt="Summer 2025 Camp, photo 5"></button>
+  <button class="gallery-thumb" type="button"><img loading="lazy" src="images/gallery/s5.webp" alt="Summer 2025 Camp, photo 6"></button>
+</template>
+<dialog aria-labelledby="galleryTitle" class="gallery-overlay" id="galleryOverlay" onclick="if (event.target === this) closeGallery()">
   <div class="gallery-modal" id="galleryModal">
     <div class="gallery-header">
       <div class="gallery-header-text">
         <h2 id="galleryTitle">Camp Photos</h2>
         <p id="galleryDate"></p>
       </div>
-      <button class="gallery-close" onclick="closeGallery()">✕</button>
+      <button aria-label="Close gallery" class="gallery-close" onclick="closeGallery()">✕</button>
     </div>
     <div class="gallery-body">
       <div class="gallery-grid" id="galleryGrid"></div>
     </div>
   </div>
-</div>
+</dialog>
 
-<div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-  <img id="lightboxImg" src="" alt="Camp photo" onclick="event.stopPropagation()" />
-</div>
+<dialog aria-label="Enlarged camp photo" class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox()">
+  <button aria-label="Close enlarged photo" class="lightbox-close">✕</button>
+  <img id="lightboxImg" alt="Camp photo" onclick="event.stopPropagation()" />
+</dialog>
 
-<div class="toast" id="toast"></div>
+<div role="status" class="toast" id="toast" aria-live="polite"></div>
 
 <script>
   // ══════════════════════════════════════════
   // SECTION NAVIGATION
   // ══════════════════════════════════════════
-  function showSection(id) {
-    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    document.querySelectorAll('.nav-links a[data-section]').forEach(a => {
-      a.classList.toggle('nav-active', a.dataset.section === id);
+  function renderSection(moveFocus = false) {
+    const requested = document.getElementById(location.hash.slice(1));
+    const active = requested?.matches('.page-section') ? requested : document.getElementById('home');
+    document.querySelectorAll('.page-section').forEach(section => {
+      section.classList.toggle('active', section === active);
+    });
+    document.querySelectorAll('#navbar a[href^="#"]').forEach(link => {
+      const current = link.hash === '#' + active.id;
+      link.classList.toggle('nav-active', current);
+      if (current) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
     });
     document.getElementById('navbar').classList.remove('open');
+    document.getElementById('hamburger').setAttribute('aria-expanded', 'false');
+    if (moveFocus) {
+      active.tabIndex = -1;
+      active.focus({ preventScroll: true });
+    }
+    window.scrollTo(0, 0);
   }
+  window.addEventListener('hashchange', () => renderSection(true));
+  document.getElementById('navbar').addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (link && link.hash === location.hash) renderSection(true);
+  });
+  renderSection();
 
   // ══════════════════════════════════════════
   // PHOTO GALLERY
-  // To add more photos to a camp:
-  // Add the filename string path into the photos array below.
-  // ══════════════════════════════════════════
-  const campGalleries = {
-    midwinter2026: {
-      title: 'Mid-Winter Break Camp 2026',
-      date: 'February 16–20, 2026  ·  9–11 AM  ·  Enatai Elementary',
-      photos: [
-        'images/midwinter2026.jpg',
-        'images/mw1.jpg',
-        'images/mw2.jpg',
-        'images/mw3.jpg',
-        'images/mw4.jpg',
-        'images/mw5.jpg',
-        'images/mw6.jpg',
-        'images/mw7.jpg',
-      ]
-    },
-    fall2025: {
-      title: 'Fall 2025 Training Camp',
-      date: 'October 4–25, 2025  ·  Saturdays 3–5 PM  ·  Enatai Elementary',
-      photos: [
-        'images/fall2025.jpg',
-        'images/f1.jpg',
-        'images/f2.jpg',
-        'images/f3.jpg',
-        'images/f4.jpg',
-        'images/f5.jpg',
-        'images/f6.jpg',
-        'images/f7.jpg',
-        'images/f8.jpg',
-      ]
-    },
-    summer2025: {
-      title: 'Summer 2025 Camp',
-      date: 'August 2025',
-      photos: [
-        'images/summer2025.jpg',
-        'images/s1.jpg',
-        'images/s2.jpg',
-        'images/s3.jpg',
-        'images/s4.jpg',
-        'images/s5.jpg',
-      ]
-    }
-  };
-
+  const gallery = document.getElementById('galleryOverlay');
+  const lightbox = document.getElementById('lightboxOverlay');
   function openGallery(campId) {
-    const camp = campGalleries[campId];
-    if (!camp) return;
-    document.getElementById('galleryTitle').textContent = camp.title;
-    document.getElementById('galleryDate').textContent = camp.date;
-    const grid = document.getElementById('galleryGrid');
-    grid.innerHTML = '';
-    const validPhotos = camp.photos.filter(Boolean);
-    if (validPhotos.length === 0) {
-      grid.innerHTML = `<div class="gallery-empty" style="grid-column:1/-1">
-        <div class="empty-icon">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-        </div>
-        <h3>Photos coming soon!</h3>
-        <p>Upload images to your GitHub <code>images/</code> folder and add the filenames to the <code>campGalleries</code> array in the script.</p>
-      </div>`;
-    } else {
-      let loaded = 0, failed = 0;
-      const total = validPhotos.length;
-      function checkAllFailed() {
-        if (loaded + failed === total && loaded === 0) {
-          grid.innerHTML = `<div class="gallery-empty" style="grid-column:1/-1">
-            <div class="empty-icon">
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-            </div>
-            <h3>Photos coming soon!</h3>
-            <p>Upload images to your GitHub <code>images/</code> folder and add the filenames to the <code>campGalleries</code> array in the script.</p>
-          </div>`;
-        }
-      }
-      validPhotos.forEach(src => {
-        const thumb = document.createElement('div');
-        thumb.className = 'gallery-thumb';
-        thumb.onclick = () => openLightbox(src);
-        const img = document.createElement('img');
-        img.src = src;
-        img.alt = camp.title;
-        img.onload = () => { loaded++; };
-        img.onerror = () => { failed++; thumb.remove(); checkAllFailed(); };
-        thumb.appendChild(img);
-        grid.appendChild(thumb);
-      });
-    }
-    document.getElementById('galleryOverlay').classList.add('open');
+    const album = document.getElementById('album-' + campId);
+    if (!album) return;
+    document.getElementById('galleryTitle').textContent = album.dataset.title;
+    document.getElementById('galleryDate').textContent = album.dataset.date;
+    document.getElementById('galleryGrid').replaceChildren(album.content.cloneNode(true));
+    gallery.showModal();
     document.body.style.overflow = 'hidden';
   }
-
-  function closeGallery() {
-    document.getElementById('galleryOverlay').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  function handleOverlayClick(e) {
-    if (e.target === document.getElementById('galleryOverlay')) closeGallery();
-  }
-
-  function openLightbox(src) {
-    document.getElementById('lightboxImg').src = src;
-    document.getElementById('lightboxOverlay').classList.add('open');
-  }
-
-  function closeLightbox() {
-    document.getElementById('lightboxOverlay').classList.remove('open');
-  }
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeGallery(); closeLightbox(); }
+  gallery.addEventListener('close', () => { document.body.style.overflow = ''; });
+  function closeGallery() { gallery.close(); }
+  function closeLightbox() { lightbox.close(); }
+  document.getElementById('galleryGrid').addEventListener('click', event => {
+    const img = event.target.closest('button')?.querySelector('img');
+    if (!img) return;
+    const enlarged = document.getElementById('lightboxImg');
+    enlarged.src = img.currentSrc || img.src;
+    enlarged.alt = img.alt;
+    lightbox.showModal();
   });
 
-  // ══════════════════════════════════════════
-  // DONATIONS
-  // ══════════════════════════════════════════
-  let selectedAmount = 25;
-  function selectAmount(btn, amount) {
-    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    selectedAmount = amount;
-    document.getElementById('customAmount').value = '';
-  }
-  function clearSelection() {
-    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
-    selectedAmount = null;
-  }
-  function handleDonate() {
-    const custom = document.getElementById('customAmount').value;
-    const amount = custom ? parseFloat(custom) : selectedAmount;
-    if (!amount || amount <= 0) { showToast('Please select or enter a donation amount.'); return; }
-    window.open('https://givebutter.com/soccerforchange', '_blank', 'noopener,noreferrer');
-  }
-
-  // ══════════════════════════════════════════
   // CONTACT FORM
   // ══════════════════════════════════════════
-  async function handleContact() {
+  document.getElementById('contactForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const submit = event.currentTarget.querySelector('button[type="submit"]');
+    if (submit.disabled) return;
     const name = document.getElementById('firstName').value.trim();
     const email = document.getElementById('email').value.trim();
     if (!name || !email) { showToast('Please fill in your name and email.'); return; }
@@ -883,6 +773,7 @@
       topic: document.getElementById('interest').value,
       message: document.getElementById('message').value
     };
+    submit.disabled = true;
     try {
       const response = await fetch('https://formspree.io/f/xeedlrzn', {
         method: 'POST',
@@ -898,8 +789,10 @@
       }
     } catch {
       showToast('Something went wrong — please email us directly.');
+    } finally {
+      submit.disabled = false;
     }
-  }
+  });
 
   // ══════════════════════════════════════════
   // TOAST & HAMBURGER
@@ -911,8 +804,9 @@
     setTimeout(() => t.classList.remove('show'), 3500);
   }
 
-  document.getElementById('hamburger').addEventListener('click', () => {
-    document.getElementById('navbar').classList.toggle('open');
+  document.getElementById('hamburger').addEventListener('click', function () {
+    const open = document.getElementById('navbar').classList.toggle('open');
+    this.setAttribute('aria-expanded', String(open));
   });
 </script>
 </body>
