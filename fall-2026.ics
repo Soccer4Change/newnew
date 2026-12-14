@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Soccer for Change//Camp//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fall2026-1@soccerforchange.org
+DTSTAMP:20261214T000000Z
+DTSTART:20261010T160000Z
+DTEND:20261010T180000Z
+SUMMARY:Soccer for Change Fall Camp (session 1 of 6)
+LOCATION:Stevenson Elementary School\, Bellevue\, WA
+DESCRIPTION:Free youth soccer camp\, 9-11 AM. Questions: contact@soccerforchange.org
+END:VEVENT
+BEGIN:VEVENT
+UID:fall2026-2@soccerforchange.org
+DTSTAMP:20261214T000000Z
+DTSTART:20261017T160000Z
+DTEND:20261017T180000Z
+SUMMARY:Soccer for Change Fall Camp (session 2 of 6)
+LOCATION:Stevenson Elementary School\, Bellevue\, WA
+DESCRIPTION:Free youth soccer camp\, 9-11 AM. Questions: contact@soccerforchange.org
+END:VEVENT
+BEGIN:VEVENT
+UID:fall2026-3@soccerforchange.org
+DTSTAMP:20261214T000000Z
+DTSTART:20261024T160000Z
+DTEND:20261024T180000Z
+SUMMARY:Soccer for Change Fall Camp (session 3 of 6)
+LOCATION:Stevenson Elementary School\, Bellevue\, WA
+DESCRIPTION:Free youth soccer camp\, 9-11 AM. Questions: contact@soccerforchange.org
+END:VEVENT
+BEGIN:VEVENT
+UID:fall2026-4@soccerforchange.org
+DTSTAMP:20261214T000000Z
+DTSTART:20261031T160000Z
+DTEND:20261031T180000Z
+SUMMARY:Soccer for Change Fall Camp (session 4 of 6)
+LOCATION:Stevenson Elementary School\, Bellevue\, WA
+DESCRIPTION:Free youth soccer camp\, 9-11 AM. Questions: contact@soccerforchange.org
+END:VEVENT
+BEGIN:VEVENT
+UID:fall2026-5@soccerforchange.org
+DTSTAMP:20261214T000000Z
+DTSTART:20261107T170000Z
+DTEND:20261107T190000Z
+SUMMARY:Soccer for Change Fall Camp (session 5 of 6)
+LOCATION:Stevenson Elementary School\, Bellevue\, WA
+DESCRIPTION:Free youth soccer camp\, 9-11 AM. Questions: contact@soccerforchange.org
+END:VEVENT
+BEGIN:VEVENT
+UID:fall2026-6@soccerforchange.org
+DTSTAMP:20261214T000000Z
+DTSTART:20261114T170000Z
+DTEND:20261114T190000Z
+SUMMARY:Soccer for Change Fall Camp (session 6 of 6)
+LOCATION:Stevenson Elementary School\, Bellevue\, WA
+DESCRIPTION:Free youth soccer camp\, 9-11 AM. Questions: contact@soccerforchange.org
+END:VEVENT
+END:VCALENDAR
