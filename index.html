@@ -21,18 +21,19 @@
     --ink: #1B2A21;          /* body text */
     --ink-soft: #4A5A50;     /* secondary text */
     --line: #D3DCD5;         /* thin dividers */
-    --cone: #F26A1B;         /* orange: only for Register / Donate */
-    --cone-dark: #C9520E;
+    --cone: #C2500F;         /* orange: only for Register / Donate (dark enough for white text) */
+    --cone-dark: #A8420A;
     --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
     --body: 'Public Sans', system-ui, sans-serif;
     --wrap: 1180px;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  /* Smooth scrolling is switched on after load, so links like /#donate land exactly. */
+  html.smooth { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html.smooth { scroll-behavior: auto; } }
   body { margin: 0; font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--chalk); -webkit-font-smoothing: antialiased; }
-  img { max-width: 100%; display: block; }
+  img { max-width: 100%; height: auto; display: block; }
   a { color: var(--pitch); text-underline-offset: 3px; }
   a:hover { color: var(--pitch-deep); }
   h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: 0.005em; margin: 0; }
@@ -65,10 +66,14 @@
   #siteNav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
   #siteNav a:hover { color: var(--pitch); text-decoration: underline; }
   #siteNav a.btn { color: #fff; text-decoration: none; padding: 0.55rem 1rem; }
+  .header-actions { display: flex; align-items: center; gap: 0.6rem; order: 2; }
+  .header-cta { display: none; padding: 0.45rem 0.8rem; font-size: 0.95rem; white-space: nowrap; }
   #menuToggle { display: none; background: none; border: 2px solid var(--ink); border-radius: 6px; font: 600 0.95rem var(--body); color: var(--ink); padding: 0.4rem 0.8rem; cursor: pointer; }
 
   @media (max-width: 900px) {
     #menuToggle { display: block; }
+    .header-cta { display: inline-flex; }
+    #siteNav a.btn { display: none; }  /* the header button replaces it on phones */
     #siteNav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--chalk); border-bottom: 1px solid var(--line); padding: 0.5rem 1.5rem 1.25rem; }
     #siteNav.open { display: flex; }
     #siteNav a { padding: 0.8rem 0; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
@@ -250,6 +255,12 @@
   .legal { padding-top: 1.5rem; font-size: 0.85rem; color: rgba(255,255,255,0.6); }
   @media (max-width: 800px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .foot-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) {
+    .site-header .wrap { padding: 0 1rem; }
+    .site-header .brand { font-size: 1.25rem; }
+    .site-header .brand img { display: none; }
+    #menuToggle { padding: 0.35rem 0.6rem; }
+  }
   .brand { white-space: nowrap; }
 
   /* ============================================================
@@ -286,7 +297,10 @@
       <img src="images/logo.png" alt="" width="38" height="38" />
       Soccer for Change
     </a>
-    <button id="menuToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <div class="header-actions">
+      <a class="btn btn-cone register-link header-cta" href="https://forms.gle/pk8982rqM5EmEnJG9" target="_blank" rel="noopener">Register</a>
+      <button id="menuToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    </div>
     <nav id="siteNav" aria-label="Main">
       <a href="#camps">Camps</a>
       <a href="#about">About</a>
@@ -366,21 +380,21 @@
     <div class="wrap about-grid">
       <div class="about-body">
         <h2 id="aboutTitle">High school players, coaching the next ones</h2>
-        <p>Soccer for Change is a 501(c)(3) nonprofit founded by high school students Vedanth Rao and Adel Dekhani to encourage the development of soccer in youth, along with all the positive benefits the sport brings. We believe we can boost skills and also build values like confidence, teamwork and leadership, and give kids mentors who can guide them through soccer and their futures.</p>
-        <p>Every program we run is free. Our coaches have been through the youth player pathway themselves and know what it takes to thrive. Your child will learn the skills they need to grow as a player and build confidence, and hopefully find a love for the game along the way.</p>
+        <p>Soccer For Change is a 501(c)(3) nonprofit founded by high school students Vedanth Rao and Adel Dekhani to encourage the development of soccer in youth, along with all the positive benefits the sport promotes. We believe we can not only boost skills, but build important values such as confidence, teamwork, and leadership — and provide mentors who can guide students through soccer and their futures.</p>
+        <p>We provide accessible coaching through free programs. Our high school coaching staff has experience going through the young player pathway and knows what it takes to thrive as an elite soccer player. Your child will learn the skills they need to advance as a young player and build confidence, all while gaining a newfound passion for the sport.</p>
         <p class="mission">Our mission is to empower and mentor youth through soccer.</p>
       </div>
       <div>
         <div class="numbers">
           <div><strong>60+</strong><span>kids coached</span></div>
           <div><strong>$0</strong><span>cost to families</span></div>
-          <div><strong>10</strong><span>volunteer coaches</span></div>
+          <div><strong>10</strong><span>coaches</span></div>
         </div>
         <ul class="facts">
-          <li><strong>A registered 501(c)(3)</strong><span>Donations are tax-deductible. EIN 99-0417811.</span></li>
-          <li><strong>Grant funded</strong><span>Supported by the City of Bellevue, the Thunderbird Foundation and Google Ad Grants.</span></li>
-          <li><strong>Coached by high school athletes</strong><span>Our coaches are current players who know the youth game firsthand.</span></li>
-          <li><strong>Free for everyone</strong><span>No fees and no tryouts. Every camp is free for every participant.</span></li>
+          <li><strong>A registered 501(c)(3)</strong><span>All donations are tax-deductible. EIN: 99-0417811</span></li>
+          <li><strong>Grant funded</strong><span>Supported by the City of Bellevue, Thunderbird Foundation &amp; Google Ad Grants.</span></li>
+          <li><strong>Coached by high school athletes</strong><span>Coaches are current HS athletes who know the youth player journey firsthand.</span></li>
+          <li><strong>Free for everyone</strong><span>No fees, no barriers. Every camp is completely free for all participants.</span></li>
         </ul>
         <img class="about-photo" src="images/web/thumbs/f1.jpg" alt="Coaches running a drill with campers at the Fall 2025 camp" loading="lazy" />
       </div>
@@ -400,26 +414,26 @@
         <li>
           <img src="images/web/thumbs/liam.jpg" alt="Liam Ko" loading="lazy" />
           <h4>Liam Ko</h4>
-          <div class="role">Co-owner, Director of Operations and Fundraising</div>
-          <p>Liam has 9 years of club soccer experience, from rec to premier. He is passionate about making the sport more inclusive and impacting the community. He handles all donations and grants.</p>
+          <div class="role">Co-owner, Director of Operations &amp; Fundraising</div>
+          <p>Liam has 9 years of club soccer experience, ranging from rec to premier. He is passionate about making the sport more inclusive and impacting the community. He handles all donations and grants.</p>
         </li>
         <li>
           <img src="images/web/thumbs/drew.jpg" alt="Drew Peach" loading="lazy" />
           <h4>Drew Peach</h4>
-          <div class="role">Co-owner, Outreach Lead and Head Coach</div>
-          <p>Drew has 11 years of soccer experience and currently plays for Eastside FC ECRL. He enjoys building relationships with his players and creating a fun, productive environment. He manages community relations and is a head coach.</p>
-        </li>
-        <li>
-          <img src="images/web/thumbs/atharva.jpg" alt="Atharva Patil" loading="lazy" />
-          <h4>Atharva Patil</h4>
-          <div class="role">Co-owner, Director of Operations, Software and Outreach, and Head Coach</div>
-          <p>Atharva has 13 years of competitive soccer experience, over 10 of them at the premier level. He runs the software side of the organization and helps plan and lead camps, focusing on supportive coaching and impactful drills.</p>
+          <div class="role">Co-owner, Outreach Lead &amp; Head Coach</div>
+          <p>Drew has 11 years of soccer experience and is a current player for Eastside FC ECRL. He enjoys building relationships with his players and creating a fun, yet productive environment. Drew is an outreach director, managing community relations, as well as a head coach.</p>
         </li>
         <li>
           <img src="images/web/thumbs/annatje.jpg" alt="Annatje Van Der Bogert" loading="lazy" />
           <h4>Annatje Van Der Bogert</h4>
           <div class="role">Media Lead</div>
-          <p>Annatje captures the energy of our campers through photography and video. She plays for the Interlake Girls Soccer varsity team.</p>
+          <p>Annatje captures the energy and passion of our campers through photography and video. She plays for the Interlake Girls Soccer Varsity team.</p>
+        </li>
+        <li>
+          <img src="images/web/thumbs/atharva.jpg" alt="Atharva Patil" loading="lazy" />
+          <h4>Atharva Patil</h4>
+          <div class="role">Co-owner, Director of Operations, Software and Outreach &amp; Head Coach</div>
+          <p>Atharva has 13 years of competitive soccer experience with over 10 years at the premier level. He manages the software side of the organization and helps plan and lead camps, focusing on supportive coaching and impactful drills.</p>
         </li>
       </ul>
 
@@ -428,14 +442,14 @@
         <li>
           <img src="images/web/thumbs/vedanth.jpg" alt="Vedanth Rao" loading="lazy" />
           <h4>Vedanth Rao</h4>
-          <div class="role">Co-founder</div>
-          <p>Vedanth has 6 years of premier soccer experience and 2 years of select experience, and currently plays at Interlake High School. He loves sharing his skills with others.</p>
+          <div class="role">Co-Founder</div>
+          <p>Vedanth has 6 years of premier soccer experience, 2 years of select experience, and is a current player at Interlake High School. He has an ever-growing passion for the sport and loves sharing his skills with others.</p>
         </li>
         <li>
           <img src="images/web/thumbs/adel.jpg" alt="Adel Dekhani" loading="lazy" />
           <h4>Adel Dekhani</h4>
-          <div class="role">Co-founder</div>
-          <p>Adel is a high schooler with a passion for fitness and over 3 years of teaching experience with Bellevue Ski School. He knows how to create environments where kids' skills flourish.</p>
+          <div class="role">Co-Founder</div>
+          <p>Adel is a high schooler with a passion for fitness and over 3 years of teaching experience with Bellevue Ski School. He has extensive experience working with kids and understands how to create environments where skills flourish.</p>
         </li>
       </ul>
 
@@ -516,9 +530,9 @@
         <h3>Our grants</h3>
         <p>We're grateful to the organizations whose support makes our camps possible.</p>
         <ul class="grant-list">
-          <li><strong>$13,000</strong><span>Google Ad Grants</span><small>Advertising support to grow our reach.</small></li>
-          <li><strong>$1,000</strong><span>City of Bellevue Community Programming Fund</span><small>Expanding equal access to soccer.</small></li>
-          <li><strong>$500</strong><span>Thunderbird Foundation Grant</span><small>Supporting community soccer coaching.</small></li>
+          <li><strong>$13,000</strong><span>Google Ad Grants</span><small>Advertising support to expand our nonprofit mission.</small></li>
+          <li><strong>$1,000</strong><span>City of Bellevue Community Programming Fund</span><small>Helping expand equal-access soccer opportunities.</small></li>
+          <li><strong>$500</strong><span>Thunderbird Foundation Grant</span><small>Supporting community soccer coaching programs.</small></li>
         </ul>
       </div>
     </div>
@@ -532,7 +546,7 @@
       <h2 id="sponsorsTitle">Our sponsors</h2>
       <p class="lead">Local businesses that help keep every camp free for Bellevue families.</p>
       <div class="sponsor">
-        <a href="https://www.hopespringwellness.com" target="_blank" rel="noopener"><img src="images/hopespring-wellness-logo.png" alt="HopeSpring Wellness" loading="lazy" /></a>
+        <a href="https://www.hopespringwellness.com" target="_blank" rel="noopener"><img src="images/hopespring-wellness-logo.png" alt="HopeSpring Wellness" width="572" height="162" loading="lazy" /></a>
         <div>
           <h3>HopeSpring Wellness</h3>
           <p>HopeSpring Wellness is a Bellevue acupuncture and Chinese herbal medicine clinic that has served the Eastside since 2005. Their practitioners specialize in care for pain relief, stress, sleep and overall wellbeing, helping our coaches and community recover and feel their best on and off the field.</p>
@@ -612,7 +626,7 @@
       </div>
       <div>
         <h4>Supported by</h4>
-        <a class="sponsor-logo" href="https://www.hopespringwellness.com" target="_blank" rel="noopener"><img src="images/hopespring-wellness-logo.png" alt="HopeSpring Wellness" loading="lazy" /></a>
+        <a class="sponsor-logo" href="https://www.hopespringwellness.com" target="_blank" rel="noopener"><img src="images/hopespring-wellness-logo.png" alt="HopeSpring Wellness" width="572" height="162" loading="lazy" /></a>
       </div>
     </div>
     <p class="legal">&copy; <span id="year">2026</span> Soccer for Change, a 501(c)(3) nonprofit, EIN 99-0417811. Privacy questions: <a href="mailto:contact@soccerforchange.org">contact@soccerforchange.org</a></p>
@@ -656,7 +670,7 @@
       '<a class="btn btn-cone" href="#contact" data-topic="Registering my child for a camp">Ask about the next camp</a>';
     document.getElementById('campNote').textContent =
       "Dates for our next camp are coming soon. Send us a message and we'll let you know when registration opens.";
-    document.querySelectorAll('#siteNav .register-link').forEach(a => {
+    document.querySelectorAll('.site-header .register-link').forEach(a => {
       a.textContent = 'Next camp';
       a.href = '#contact';
       a.removeAttribute('target');
@@ -671,6 +685,16 @@
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Links like soccerforchange.org/#donate: the browser jumps before fonts and
+  // photos finish loading, which moves sections. Jump again once they have.
+  window.addEventListener('load', () => {
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    document.fonts.ready.then(() => {
+      if (target) target.scrollIntoView({ block: 'start' });
+      document.documentElement.classList.add('smooth');
+    });
+  });
 
   // ============================================================
   // Phone menu

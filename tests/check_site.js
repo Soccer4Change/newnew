@@ -30,7 +30,7 @@ const failures = [];
 const check = (ok, msg) => { if (!ok) failures.push(msg); };
 
 async function runAt(browser, base, width, label) {
-  const page = await browser.newPage({ viewport: { width, height: 860 } });
+  const page = await browser.newPage({ viewport: { width, height: width < 700 ? 740 : 860 } });
   const errors = [];
   const badRequests = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -38,6 +38,21 @@ async function runAt(browser, base, width, label) {
   page.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base)) badRequests.push(r.url()); });
 
   await page.goto(base + '/', { waitUntil: 'networkidle' });
+
+  // The first screen must offer the main next step (Register, or "Next camp" once a camp ends).
+  const ctaVisible = await page.evaluate(() => [...document.querySelectorAll('a.btn-cone')].some(a => {
+    const r = a.getBoundingClientRect();
+    return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight && getComputedStyle(a).visibility !== 'hidden';
+  }));
+  check(ctaVisible, `${label}: no orange Register/next-step button on the first screen`);
+
+  // Orange buttons need readable text (WCAG AA 4.5:1 for normal-size text).
+  const contrasts = await page.evaluate(() => {
+    const lum = c => { const [r, g, b] = c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    return [...document.querySelectorAll('.btn-cone')].map(a => { const s = getComputedStyle(a); const [l1, l2] = [lum(s.color), lum(s.backgroundColor)].sort((p, q) => q - p); return (l1 + 0.05) / (l2 + 0.05); });
+  });
+  check(contrasts.length > 0 && contrasts.every(c => c >= 4.5), `${label}: orange button text contrast too low (${contrasts.map(c => c.toFixed(2)).join(', ')})`);
+
   // Load every lazy image by scrolling the whole page.
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 300) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 80)); } });
   await page.waitForLoadState('networkidle');
@@ -105,14 +120,20 @@ async function runAt(browser, base, width, label) {
   await page.close();
 }
 
-async function deepLinks(browser, base) {
-  const page = await browser.newPage({ viewport: { width: 1366, height: 860 } });
-  for (const [hash, target] of [['donate', 'donate'], ['register', 'camps'], ['donations', 'donate']]) {
+async function deepLinks(browser, base, width, height, label) {
+  const page = await browser.newPage({ viewport: { width, height } });
+  const links = [['donate', 'donate'], ['register', 'camps'], ['donations', 'donate'], ['team', 'team'], ['sponsors', 'sponsors'], ['contact', 'contact']];
+  for (const [hash, target] of links) {
     await page.goto('about:blank');  // fresh load, like a visitor following a link
     await page.goto(`${base}/#${hash}`, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(300);
-    const inView = await page.evaluate(id => { const r = document.getElementById(id)?.getBoundingClientRect(); return !!r && r.top < innerHeight && r.bottom > 0; }, target);
-    check(inView, `deep link #${hash} does not show #${target}`);
+    await page.waitForTimeout(1500);  // let fonts and images settle
+    // The section's heading must be on screen and not hidden under the sticky header.
+    const pos = await page.evaluate(id => {
+      const h = document.querySelector(`#${id} h1, #${id} h2`);
+      const header = document.querySelector('.site-header').getBoundingClientRect().bottom;
+      return h ? { top: h.getBoundingClientRect().top, header, vh: innerHeight } : null;
+    }, target);
+    check(pos && pos.top >= pos.header - 1 && pos.top < pos.vh, `${label}: deep link #${hash} does not show the #${target} heading (heading at ${pos && Math.round(pos.top)}px, header ends ${pos && Math.round(pos.header)}px)`);
   }
   await page.close();
 }
@@ -124,7 +145,8 @@ async function deepLinks(browser, base) {
   try {
     await runAt(browser, base, 1366, 'desktop');
     await runAt(browser, base, 375, 'phone');
-    await deepLinks(browser, base);
+    await deepLinks(browser, base, 1366, 860, 'desktop');
+    await deepLinks(browser, base, 375, 740, 'phone');
   } finally {
     await browser.close();
     server.close();
