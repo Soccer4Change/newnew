@@ -9,6 +9,16 @@ export default defineConfig({
 
   plugins: [react()],
 
+  // Every page of the site must be listed here, or the build leaves it out.
+  build: {
+    rollupOptions: {
+      input: {
+        main: "index.html",
+        about: "about.html",
+      },
+    },
+  },
+
   preview: {
     port: 5174,
     strictPort: true,

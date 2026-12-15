@@ -4,7 +4,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+// The wording may live on either page.
+const html = ['index.html', 'about.html'].map(f => fs.existsSync(path.join(__dirname, '..', f)) ? fs.readFileSync(path.join(__dirname, '..', f), 'utf8') : '').join(' ');
 // Compare visible text: drop tags, decode the few entities used, squash whitespace.
 const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ')
   .replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&rsquo;|&#39;/g, "'").replace(/\s+/g, ' ');
@@ -34,7 +35,7 @@ const REQUIRED = [
 const TEAM_ORDER = ['Liam Ko', 'Drew Peach', 'Annatje Van Der Bogert', 'Atharva Patil', 'Vedanth Rao', 'Adel Dekhani'];
 
 const failures = REQUIRED.filter(s => !text.includes(s)).map(s => 'missing original text: "' + s.slice(0, 70) + '..."');
-const teamText = text.slice(text.indexOf('Meet the team'));  // names also appear in the About text
+const teamText = text.slice(text.indexOf('Meet the team'));  // team order is checked on the homepage  // names also appear in the About text
 const positions = TEAM_ORDER.map(n => teamText.indexOf(n + ' '));
 if (positions.some(p => p < 0) || positions.some((p, i) => i && p < positions[i - 1])) failures.push('team order is not ' + TEAM_ORDER.join(', '));
 if (failures.length) { console.log('FAIL\n- ' + failures.join('\n- ')); process.exit(1); }

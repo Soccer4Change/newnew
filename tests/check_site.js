@@ -129,9 +129,40 @@ async function runAt(browser, base, width, label) {
   await page.close();
 }
 
+// The About page: loads cleanly, has the shared header and footer, and links back home.
+async function aboutPage(browser, base, width, label) {
+  const page = await browser.newPage({ viewport: { width, height: width < 700 ? 740 : 860 } });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  const res = await page.goto(base + '/about.html', { waitUntil: 'networkidle' });
+  check(res && res.status() === 200, `${label}: about.html returns ${res && res.status()}`);
+  if (res && res.status() === 200) {
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 300) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 80)); } });
+    await page.waitForLoadState('networkidle');
+    check(await page.$('h1'), `${label}: about page has no main heading`);
+    check(await page.$('.site-header') && await page.$('footer'), `${label}: about page is missing the shared header or footer`);
+    check(await page.$('.site-header a[href^="index.html"], .site-header a[href="./"], .site-header a[href="/"]'), `${label}: about page header has no link back to the homepage`);
+    const broken = await page.evaluate(() => [...document.images].filter(i => i.getAttribute('src') && i.complete && i.naturalWidth === 0).map(i => i.getAttribute('src')));
+    check(broken.length === 0, `${label}: about page broken images ${broken.join(', ')}`);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(overflow <= 0, `${label}: about page scrolls sideways by ${overflow}px`);
+    if (width < 700) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.click('#menuToggle').catch(() => {});
+      check(await page.isVisible('#siteNav a[href*="#team"]'), `${label}: about page menu does not open`);
+    }
+    check(errors.length === 0, `${label}: about page console errors ${errors.join(' | ')}`);
+  }
+  // The homepage links to the About page.
+  await page.goto(base + '/', { waitUntil: 'networkidle' });
+  check(await page.$('#about a[href="about.html"]'), `${label}: homepage About section has no link to about.html`);
+  await page.close();
+}
+
 async function deepLinks(browser, base, width, height, label) {
   const page = await browser.newPage({ viewport: { width, height } });
-  const links = [['donate', 'donate'], ['register', 'camps'], ['donations', 'donate'], ['team', 'team'], ['sponsors', 'sponsors'], ['contact', 'contact']];
+  const links = [['about', 'about'], ['donate', 'donate'], ['register', 'camps'], ['donations', 'donate'], ['team', 'team'], ['sponsors', 'sponsors'], ['contact', 'contact']];
   for (const [hash, target] of links) {
     await page.goto('about:blank');  // fresh load, like a visitor following a link
     await page.goto(`${base}/#${hash}`, { waitUntil: 'networkidle' });
@@ -154,6 +185,8 @@ async function deepLinks(browser, base, width, height, label) {
   try {
     await runAt(browser, base, 1366, 'desktop');
     await runAt(browser, base, 375, 'phone');
+    await aboutPage(browser, base, 1366, 'desktop');
+    await aboutPage(browser, base, 375, 'phone');
     await deepLinks(browser, base, 1366, 860, 'desktop');
     await deepLinks(browser, base, 375, 740, 'phone');
   } finally {
