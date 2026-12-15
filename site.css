@@ -144,15 +144,38 @@ section[id], .anchor { scroll-margin-top: 72px; }
    ============================================================ */
 .past { padding: clamp(4rem, 8vw, 6.5rem) 0; }
 .past .lead { margin: 1rem 0 2rem; }
-.camp-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-.camp-list li { display: grid; grid-template-columns: 220px 1fr auto; gap: 1.5rem; align-items: center; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
-.camp-list img { width: 220px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
-.camp-list h3 { font-size: 1.9rem; margin-bottom: 0.3rem; }
-.camp-list p { margin: 0; color: var(--ink-soft); }
-@media (max-width: 700px) {
-  .camp-list li { grid-template-columns: 1fr; gap: 0.9rem; }
-  .camp-list img { width: 100%; }
-  .camp-list .btn { justify-self: start; }
+/* Each camp: a full-width strip of photos you swipe sideways. The photo at the
+   left edge (lined up with the heading) is full size; the rest ease back a
+   little. site.js sets the size and fade every frame from the scroll position,
+   so it follows your finger instead of jumping from photo to photo. */
+.strip-camp { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.strip-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1rem; }
+.strip-head h3 { font-size: 1.9rem; margin-bottom: 0.3rem; }
+.strip-head p { margin: 0; color: var(--ink-soft); }
+.strip-arrows { display: flex; gap: 0.5rem; flex: none; }
+.strip-arrows button { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--ink); background: var(--chalk); color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; transition: background 0.2s, color 0.2s, opacity 0.2s; }
+.strip-arrows button:hover:not(:disabled) { background: var(--ink); color: var(--chalk); }
+.strip-arrows button:disabled { opacity: 0.25; cursor: default; }
+.strip {
+  --edge: max(1.5rem, calc((100% - var(--wrap)) / 2 + 1.5rem));
+  position: relative; display: flex; gap: 1rem; list-style: none; margin: 0;
+  padding: 0.25rem var(--edge) 0.75rem; scroll-padding-inline: var(--edge);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip li { flex: none; scroll-snap-align: start; scroll-snap-stop: always; }
+.strip li button { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 8px; }
+.strip { align-items: center; }
+.strip img {
+  /* --r (width / height) is set on each photo, so its space is held before it loads. */
+  --h: clamp(240px, 32vw, 400px); --max-w: min(80vw, 760px);
+  aspect-ratio: var(--r); height: min(var(--h), calc(var(--max-w) / var(--r))); width: auto; max-width: none; border-radius: 8px; transform-origin: left center; will-change: transform, opacity; }
+.strip-count { margin-top: 0.5rem; color: var(--ink-soft); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .strip-arrows { display: none; }
+  .strip { gap: 0.75rem; }
+  .strip img { --h: 250px; --max-w: calc(100vw - 4.5rem); }
 }
 
 /* ============================================================

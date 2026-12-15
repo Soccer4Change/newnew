@@ -89,6 +89,85 @@ window.campGalleries = {
   }
 };
 
+// ============================================================
+// Past camps: photo strips you swipe sideways
+// The photo lined up with the heading is full size; the others ease back.
+// Size and fade are worked out every frame from the scroll position, so the
+// change follows your finger smoothly rather than switching photo by photo.
+// ============================================================
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const smoothstep = d => d * d * (3 - 2 * d);
+
+document.querySelectorAll('.strip-camp').forEach(camp => {
+  const strip = camp.querySelector('.strip');
+  const items = [...strip.children];
+  const imgs = items.map(li => li.querySelector('img'));
+  const prev = camp.querySelector('.strip-prev');
+  const next = camp.querySelector('.strip-next');
+  const count = camp.querySelector('.strip-count');
+  if (!strip || !items.length) return;
+  let current = -1, frame = 0, glide = 0;
+
+  const edge = () => parseFloat(getComputedStyle(strip).paddingLeft) || 0;
+  // Leave room after the last photo so it can line up with the heading too.
+  const pad = () => {
+    const last = items[items.length - 1];
+    strip.style.paddingRight = Math.max(edge(), strip.clientWidth - edge() - last.offsetWidth) + 'px';
+  };
+
+  const render = () => {
+    frame = 0;
+    const focus = strip.getBoundingClientRect().left + edge();
+    const gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
+    const shrink = reduceMotion.matches ? 0 : 0.08;
+    let best = 0, bestDist = Infinity;
+    items.forEach((li, i) => {
+      const r = li.getBoundingClientRect();
+      const dist = Math.abs(r.left - focus);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+      const d = smoothstep(Math.min(1, dist / (r.width + gap)));
+      imgs[i].style.transform = `scale(${1 - shrink * d})`;
+      imgs[i].style.opacity = String(1 - 0.4 * d);
+    });
+    if (best !== current) {
+      current = best;
+      if (count) count.textContent = `${best + 1} of ${items.length}`;
+      if (prev) prev.disabled = best === 0;
+      if (next) next.disabled = best === items.length - 1;
+    }
+  };
+  const queue = () => { if (!frame) frame = requestAnimationFrame(render); };
+
+  // Arrow buttons glide to the next photo with a gentle ease in and out.
+  const stopGlide = () => { if (glide) { cancelAnimationFrame(glide); glide = 0; strip.style.scrollSnapType = ''; } };
+  const go = i => {
+    const target = items[Math.max(0, Math.min(items.length - 1, i))];
+    const to = Math.min(target.offsetLeft - edge(), strip.scrollWidth - strip.clientWidth);
+    stopGlide();
+    if (reduceMotion.matches) { strip.scrollLeft = to; return; }
+    const from = strip.scrollLeft, start = performance.now();
+    const duration = Math.min(900, 450 + Math.abs(to - from) * 0.4);
+    strip.style.scrollSnapType = 'none';
+    const step = now => {
+      const t = Math.min(1, (now - start) / duration);
+      strip.scrollLeft = from + (to - from) * easeInOut(t);
+      if (t < 1) glide = requestAnimationFrame(step);
+      else { glide = 0; strip.style.scrollSnapType = ''; }
+    };
+    glide = requestAnimationFrame(step);
+  };
+  if (prev) prev.addEventListener('click', () => go(current - 1));
+  if (next) next.addEventListener('click', () => go(current + 1));
+  ['pointerdown', 'wheel', 'touchstart'].forEach(type => strip.addEventListener(type, stopGlide, { passive: true }));
+
+  strip.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', () => { pad(); queue(); });
+  imgs.forEach(img => img.addEventListener('load', () => { pad(); queue(); }));
+  pad();
+  render();
+});
+
 const gallery = document.getElementById('gallery');
 if (gallery) {
   const galleryImg = document.getElementById('galleryImg');
@@ -105,7 +184,7 @@ if (gallery) {
     galleryThumbs.children[index].scrollIntoView({ block: 'nearest', inline: 'nearest' });
   };
 
-  const openGallery = id => {
+  const openGallery = (id, start = 0) => {
     current = window.campGalleries[id];
     if (!current) return;
     document.getElementById('galleryTitle').textContent = current.title;
@@ -119,11 +198,11 @@ if (gallery) {
       galleryThumbs.appendChild(b);
     });
     gallery.showModal();
-    showPhoto(0);
+    showPhoto(start);
   };
 
   document.querySelectorAll('[data-gallery]').forEach(b =>
-    b.addEventListener('click', () => openGallery(b.dataset.gallery)));
+    b.addEventListener('click', () => openGallery(b.dataset.gallery, Number(b.dataset.index) || 0)));
   document.getElementById('galleryClose').addEventListener('click', () => gallery.close());
   document.getElementById('galleryPrev').addEventListener('click', () => showPhoto(index - 1));
   document.getElementById('galleryNext').addEventListener('click', () => showPhoto(index + 1));

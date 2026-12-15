@@ -143,6 +143,42 @@ async function runAt(browser, base, width, label) {
     check(!(await page.isVisible('#gallery')), `${label}: Escape does not close gallery`);
   }
 
+  // Past camps: each camp's photos sit in a sideways strip you swipe through.
+  const strips = await page.evaluate(() => [...document.querySelectorAll('#past .strip')].map(s => ({ n: s.querySelectorAll('img').length, scrolls: s.scrollWidth > s.clientWidth + 10 })));
+  check(JSON.stringify(strips.map(s => s.n)) === '[8,9,6]', `${label}: past camp strips should hold 8, 9 and 6 photos, got ${JSON.stringify(strips.map(s => s.n))}`);
+  check(strips.length === 3 && strips.every(s => s.scrolls), `${label}: past camp strips do not scroll sideways`);
+  if (strips.length) {
+    // Swipe the first strip so photo 3 lines up with the heading: counter follows, photo 3 is full size, others ease back.
+    await page.evaluate(() => {
+      const s = document.querySelector('#past .strip');
+      s.scrollIntoView({ block: 'center' });
+      s.scrollLeft = s.children[2].offsetLeft - parseFloat(getComputedStyle(s).paddingLeft);
+    });
+    await page.waitForTimeout(800);
+    const readStrip = () => page.evaluate(() => {
+      const camp = document.querySelector('#past .strip-camp');
+      const imgs = [...camp.querySelectorAll('.strip img')];
+      const scale = i => new DOMMatrix(getComputedStyle(imgs[i]).transform).a;
+      return { count: camp.querySelector('.strip-count').textContent.trim(), centre: scale(2), side: scale(0) };
+    });
+    const st = await readStrip();
+    check(st.count === '3 of 8', `${label}: strip counter should read "3 of 8" after swiping, got "${st.count}"`);
+    check(st.centre > 0.98 && st.side < 0.96, `${label}: photo in focus should be full size and others smaller (centre ${st.centre.toFixed(3)}, side ${st.side.toFixed(3)})`);
+    if (width >= 700) {
+      await page.click('#past .strip-camp .strip-next');
+      await page.waitForTimeout(1000);
+      const after = await readStrip();
+      check(after.count === '4 of 8', `${label}: next arrow should move strip to "4 of 8", got "${after.count}"`);
+    }
+    // Tapping a photo opens the big view at that photo.
+    await page.click('#past .strip-camp .strip li:nth-child(3) button');
+    await page.waitForTimeout(200);
+    const big = await page.evaluate(() => document.getElementById('gallery').open && document.getElementById('galleryCount').textContent.trim());
+    check(big === '3 of 8', `${label}: tapping photo 3 should open the big view at "3 of 8", got "${big}"`);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(150);
+  }
+
   // Contact form: empty submit must not send and must show an error.
   let posted = false;
   await page.route('https://formspree.io/**', r => { posted = true; r.fulfill({ status: 200, body: '{}' }); });
