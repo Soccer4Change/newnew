@@ -65,6 +65,38 @@ async function runAt(browser, base, width, label) {
   const broken = await page.evaluate(() => [...document.images].filter(i => i.getAttribute('src') && i.complete && i.naturalWidth === 0).map(i => i.src));
   check(broken.length === 0, `${label}: broken images ${broken.join(', ')}`);
 
+  // Team bios stay folded until someone taps "Read bio".
+  const bio = await page.$('.people li p');
+  check(bio && !(await bio.isVisible()), `${label}: team bios are shown before anyone asks for them`);
+  const toggle = await page.$('.people li summary');
+  check(toggle, `${label}: no "Read bio" control on team members`);
+  if (toggle && bio) { await toggle.click(); check(await bio.isVisible(), `${label}: tapping "Read bio" does not show the bio`); await toggle.click(); }
+
+  // Phones get a calmer layout: compact header button, smaller headings, no repeated date line.
+  if (width < 700) {
+    const sizes = await page.evaluate(() => ({
+      cta: document.querySelector('.header-cta')?.getBoundingClientRect().height,
+      h2: parseFloat(getComputedStyle(document.querySelector('#team h2')).fontSize),
+      h1: parseFloat(getComputedStyle(document.querySelector('.hero h1')).fontSize),
+      teamScreens: document.getElementById('team').getBoundingClientRect().height / innerHeight,
+      whenShown: [...document.querySelectorAll('.camp dt')].some(d => d.textContent.trim() === 'When' && d.offsetParent !== null)
+    }));
+    check(sizes.cta && sizes.cta <= 40, `${label}: header button is ${sizes.cta}px tall (want 40px or less)`);
+    check(sizes.h2 <= 36, `${label}: section headings are ${sizes.h2}px (want 36px or less)`);
+    check(sizes.h1 <= 44, `${label}: hero heading is ${sizes.h1}px (want 44px or less)`);
+    check(sizes.teamScreens <= 3, `${label}: team section is ${sizes.teamScreens.toFixed(1)} screens tall (want 3 or less)`);
+    check(!sizes.whenShown, `${label}: camp "When" line repeats the date squares`);
+  }
+
+  // Sponsor HopeSpring is prominent: a strip right after the camp section, and a big logo in Sponsors.
+  const sponsor = await page.evaluate(() => {
+    const strip = document.querySelector('#camps + .sponsor-strip img[alt="HopeSpring Wellness"]');
+    const big = document.querySelector('#sponsors img[alt="HopeSpring Wellness"]');
+    return { strip: strip ? strip.getBoundingClientRect().height : 0, big: big ? big.getBoundingClientRect().width : 0 };
+  });
+  check(sponsor.strip >= 40, `${label}: no HopeSpring strip right after the camp section (logo ${sponsor.strip}px tall)`);
+  check(sponsor.big >= Math.min(340, width * 0.75), `${label}: HopeSpring logo in Sponsors is only ${Math.round(sponsor.big)}px wide`);
+
   // Every local file the page links to (like the calendar download) must be served.
   const localLinks = await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).filter(h => !/^(https?:|mailto:|tel:|#)/.test(h)))]);
   for (const href of localLinks) {

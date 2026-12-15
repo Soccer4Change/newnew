@@ -138,7 +138,6 @@ section[id], .anchor { scroll-margin-top: 72px; }
 .join strong { font-family: var(--display); font-size: 1.7rem; display: block; line-height: 1.1; margin-bottom: 0.25rem; }
 
 @media (max-width: 1000px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .people { grid-template-columns: 1fr; } .people img { aspect-ratio: 1 / 1; } }
 
 /* ============================================================
    Past camps
@@ -290,3 +289,46 @@ footer a { color: var(--chalk); }
 .next-steps { padding: 0 0 clamp(4rem, 8vw, 6rem); }
 .next-steps .wrap { display: flex; flex-wrap: wrap; gap: 1rem; border-top: 2px solid var(--ink); padding-top: 2rem; }
 #siteNav a[aria-current="page"] { color: var(--pitch); text-decoration: underline; }
+
+/* Team bios fold away behind "Read bio" */
+.people details { margin-top: 0.1rem; }
+.people summary { cursor: pointer; font-weight: 600; color: var(--pitch); list-style: none; display: inline-block; padding: 0.2rem 0; }
+.people summary::-webkit-details-marker { display: none; }
+.people summary::after { content: " +"; }
+.people details[open] summary::after { content: " \2212"; }
+.people details p { margin-top: 0.5rem; }
+
+/* Phones: calmer header, smaller headings, no repeated date line */
+@media (max-width: 600px) {
+  .header-cta { padding: 0.4rem 0.7rem; font-size: 0.88rem; }
+  #menuToggle { font-size: 0.88rem; }
+  h2 { font-size: 2.1rem; }
+  .hero h1 { font-size: 2.6rem; }
+  .hero .intro { font-size: 1.05rem; margin-bottom: 1.25rem; }
+  .camp-head h2 { font-size: 1.8rem; }
+  .camp .when { display: none; }
+  .hero-photo { aspect-ratio: 16 / 9; }
+  .lead { font-size: 1.05rem; }
+  .people { gap: 1.75rem; }
+}
+
+/* HopeSpring: strip under the camp section, big logo in Sponsors */
+.sponsor-strip { background: var(--chalk); border-bottom: 1px solid var(--line); padding: 1.25rem 0; }
+.sponsor-strip .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.75rem; }
+.sponsor-strip p { margin: 0; color: var(--ink-soft); font-weight: 600; }
+.sponsor-strip img { height: 56px; width: auto; }
+@media (min-width: 701px) { .sponsor { grid-template-columns: minmax(0, 400px) 1fr; } }
+.sponsor-logo-panel { display: flex; align-items: center; justify-content: center; background: var(--mist); border-radius: 6px; padding: 2rem 1.5rem; }
+.sponsor .sponsor-logo-panel img { width: 100%; max-width: 360px; }
+.foot-grid .sponsor-logo img { height: 42px; }
+
+/* Phones: two team members per row now that bios are folded */
+@media (max-width: 520px) {
+  .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
+  .people img { aspect-ratio: 4 / 5; margin-bottom: 0.6rem; }
+  .people h4 { font-size: 1.35rem; }
+  .people .role { font-size: 0.85rem; }
+  .people details p { font-size: 0.9rem; }
+  .sponsor-strip img { height: 48px; }
+  .sponsor-logo-panel { padding: 1.5rem 1rem; }
+}
