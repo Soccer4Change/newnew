@@ -1,12 +1,14 @@
 // Browser checks for index.html.
-// Run from the repo root:  node tests/check_site.js
+// Run from the repo root:  npm run build && node tests/check_site.js
+// Checks the built site in dist/ (what Amplify publishes). To check the source
+// folder instead:  SITE_ROOT=<folder> node tests/check_site.js
 // Starts a local server, loads the page at desktop and phone widths, and fails loudly.
 const { chromium } = require('playwright');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, '..', process.env.SITE_ROOT || 'dist');
 const TYPES = { '.html': 'text/html', '.jpg': 'image/jpeg', '.png': 'image/png', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.ics': 'text/calendar' };
 const SECTIONS = ['camps', 'about', 'team', 'past', 'donate', 'sponsors', 'contact'];
 
@@ -62,6 +64,13 @@ async function runAt(browser, base, width, label) {
   check(overflow <= 0, `${label}: page scrolls sideways by ${overflow}px`);
   const broken = await page.evaluate(() => [...document.images].filter(i => i.getAttribute('src') && i.complete && i.naturalWidth === 0).map(i => i.src));
   check(broken.length === 0, `${label}: broken images ${broken.join(', ')}`);
+
+  // Every local file the page links to (like the calendar download) must be served.
+  const localLinks = await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).filter(h => !/^(https?:|mailto:|tel:|#)/.test(h)))]);
+  for (const href of localLinks) {
+    const status = await page.evaluate(u => fetch(u).then(r => r.status), href);
+    check(status === 200, `${label}: link ${href} returns ${status}`);
+  }
 
   // Every gallery photo listed in the page must exist on disk (case-sensitive).
   const galleryPhotos = await page.evaluate(() => (window.campGalleries ? Object.values(window.campGalleries).flatMap(c => c.photos) : []));

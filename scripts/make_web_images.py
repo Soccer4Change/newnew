@@ -1,14 +1,15 @@
 """Make web-sized copies of every photo in images/ (originals untouched).
 
 Run from the repo root:  python3 scripts/make_web_images.py
-Writes images/web/<name>.jpg (max 1800px) and images/web/thumbs/<name>.jpg (max 600px).
+Writes public/images/web/<name>.jpg (max 1800px) and public/images/web/thumbs/<name>.jpg (max 600px).
+They live in public/ because the site is built with Vite, which copies public/ as-is.
 Filenames are lowercased so links work on case-sensitive servers.
 """
 from pathlib import Path
 from PIL import Image, ImageOps
 
 SRC = Path("images")
-OUT = SRC / "web"
+OUT = Path("public/images/web")
 SIZES = [(OUT, 1800, 400_000), (OUT / "thumbs", 600, 80_000)]
 
 def save_under(img, path, max_bytes):
